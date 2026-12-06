@@ -1,2 +1,92 @@
-# EarlGreyInterpreter
-Your Daily Cup'O Tea in Python
+# EarlGreyInterpreter 🫖
+
+> **Your Daily Cup'O Tea** ☕
+
+A statically-typed, British-tea-themed programming language (**`.erg`**) and tree-walking interpreter built from scratch in Python. Designed with clean syntax, strict type safety, Hindley-Milner style type inference, and just the right amount of afternoon-tea charm.
+
+---
+
+## ✨ Features
+
+- **Tea-Inspired Syntax**: Declare variables with `brew`, return values with `steep`, output with `serve()`, and represent null/void with `EMPTY`.
+- **Strict Lexical Rules**:
+  - Single quotes (`'a'`) are strictly reserved for `char` literals; multi-character or empty single quotes trigger an immediate lexical error.
+  - Double quotes (`"hello"`) are used for `str` literals.
+  - Supports single-line comments (`//`) only.
+- **Structured Control Flow**: Clean C-style curly braces `{}` for `if` / `elif` / `else`, `while`, and `for` loops.
+- **Explicit Function Exits**: Every function must conclude with a `steep` statement—even `void` functions are required to explicitly `steep EMPTY;`.
+- **Static Type Inference**: Supports both explicit type annotations (`brew int x = 1;`) and automatic type deduction (`brew x = 1;`).
+
+---
+
+## 🍵 A Taste of Earl Grey (`.erg`)
+
+```text
+// Brewing variables
+brew int num = 1;
+brew float temp = 98.5;
+brew str mood = "chill";
+brew char grade = 'A';
+
+// Control flow with curly braces
+if (num == 1) {
+    serve("Ready to go!");
+} elif (num == 2) {
+    raise TeaSpilledError("Num cannot be 2!");
+} else {
+    while (num < 5) {
+        num++;
+    }
+    mood = EMPTY;
+}
+
+// Functions always finish with 'steep'
+function greet(guest) {
+    serve(guest);
+    steep EMPTY;
+}
+```
+---
+
+## 📖 Language Syntax Reference
+
+| Construct | Earl Grey Syntax | Description / Rules |
+| :--- | :--- | :--- |
+| **Variable Declaration** | `brew int x = 1;` <br> `brew x = 1;` | Declares a variable with an explicit type or relies on static type inference. |
+| **Primitive Types** | `int`, `float`, `str`, `char`, `void` | Built-in static types supported by the type checker. |
+| **Literals** | `42`, `3.14`, `"tea"`, `'c'`, `EMPTY` | Double quotes `""` for strings; single quotes `''` strictly for single characters; `EMPTY` acts as `null` / `void`. |
+| **Control Flow** | `if (...) { ... } elif (...) { ... } else { ... }` | Uses C-style curly braces `{}` for conditional blocks. |
+| **Loops** | `while (...) { ... }` <br> `for (...) { ... }` | Standard loop constructs enclosed in `{}`. |
+| **Functions & Return** | `function name(arg) { ... steep val; }` | Functions exit via `steep`. Even `void` functions must explicitly end with `steep EMPTY;`. |
+| **Built-in Output** | `serve(expr);` | Prints values or expressions to standard output. |
+| **Exceptions** | `raise TeaSpilledError("msg");` | Raises a runtime or lexical error when invalid operations occur. |
+| **Comments** | `// single-line comment` | Supports `//` only; block comments (`/* */`) are not supported. |
+
+---
+
+## 🏗️ Interpreter Architecture
+
+This interpreter executes `.erg` source code through a 5-stage pipeline without lowering to assembly or bytecode:
+
+1. **Lexer (`lexer.py`)**: Tokenizes raw `.erg` source text into structured tokens while enforcing strict literal rules and tracking line numbers.
+2. **Parser (`parser.py`)**: Parses the token stream into an Abstract Syntax Tree (AST).
+3. **Substitution (`substitution.py`)**: Manages type variable bindings and applies type substitutions across environments and expressions.
+4. **Type Inference (`type_infer.py`)**: Performs static type checking and constraint solving before execution to catch mismatches early.
+5. **Evaluator (`eval.py`)**: Walks the validated AST to execute the program and produce runtime output.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Language specification & syntax design
+- [ ] Lexer (`lexer.py`)
+- [ ] Parser & AST definitions (`parser.py`, `ast_nodes.py`)
+- [ ] Type Substitution & Type Inference engine (`substitution.py`, `type_infer.py`)
+- [ ] Tree-walking Evaluator (`eval.py`)
+- [ ] Built-in error reporting (`TeaSpilledError`)
+
+---
+
+## 📄 License
+
+MIT License — feel free to brew your own fork! 🫖
