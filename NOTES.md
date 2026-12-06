@@ -2,7 +2,7 @@
 
 ## Why Earl Grey? (A Personal Vendetta Against Coffee)
 
-As a die-hard black tea lover, the fact that Java is named after coffee leaves me completely speechless — I have to try so hard not to roll my eyes every time I think about it. To make matters worse, during graduation season, I got completely burned out by endless "coffee chats." As someone who doesn't even drink coffee, I didn't want to take another sip of it—not even in my code. So, building a language dedicated to my daily cup of Earl Grey felt like the only right thing to do. As for the `.erg` file extension? It sounds just like the awkward *"ehh... g"* noise a STEM student makes when put on the spot.
+As a die-hard black tea lover, the fact that Java is named after coffee leaves me completely speechless — I have to try so hard not to roll my eyes every time I think about it. To make matters worse, during graduation season, I simply had enough of endless "coffee chats." As someone who doesn't even drink coffee, I didn't want to take another sip of it — not even in my code. So, building a language dedicated to my daily cup of Earl Grey felt like the only right thing to do. As for the `.erg` file extension? It sounds just like the awkward *"ehh... g..."* noise a STEM student makes when put on the spot.
 
 ## Design Philosophy: The Best of Both Worlds (With Zero Fluff)
 
