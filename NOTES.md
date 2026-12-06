@@ -1,0 +1,24 @@
+# Developer Notes & Dev Log 🫖
+
+## Why Earl Grey? (A Personal Vendetta Against Coffee)
+
+As a die-hard black tea lover, I have always felt personally attacked by the fact that Java is named after coffee. To make matters worse, during graduation season, I got completely burned out by endless "coffee chats." As someone who doesn't even drink coffee, I didn't want to take another sip of it—not even in my code. So, building a language dedicated to my daily cup of Earl Grey felt like the only right thing to do. As for the `.erg` file extension? It sounds just like the awkward *"ehh... g"* noise a STEM student makes when put on the spot.
+
+## Design Philosophy: The Best of Both Worlds (With Zero Fluff)
+
+The syntax of Earl Grey comes directly from my daily frustrations with both Python and Java:
+
+- **Variables (`brew`)**: Python doesn't require variable declarations, which makes it super easy to lose track of what variables you actually created earlier. Java, on the other hand, forces strict type declarations everywhere and feels way too rigid. Using `brew` gives you a clear signal whenever a new variable is born, while letting type inference do the heavy lifting when you want it to.
+- **Lists (`list` vs. `list::type`)**: Python's lists are great to use, until you forget what type of data you put inside them. Java's lists are overly strict about matching types and clunky to work with. So, I kept both—use `list` when you want to mix things up, and `list::int` when you want to keep things strictly in order.
+- **No Boilerplate (`main`)**: I hate unnecessary boilerplate. C and Java are famous for making you write a whole paragraph just to print "Hello, World!" Earl Grey skips the mandatory `main` function completely—just write your code and run it.
+- **Functions (`steep`)**: In Python, it's way too easy to forget what a function takes in or spits out. In Java, you're locked into rigid return types and can't easily return different things. In Earl Grey, parameters don't force strict types, and `void` functions aren't allowed to just drift off—every function must explicitly finish by returning `EMPTY` via `steep EMPTY;`.
+
+---
+
+## 🛠️ Dev Log & Bugs Squashed
+
+### Stage 1: Language Design & Setup
+- **Decision**: Switched `if` / `elif` / `else` blocks from `endif` to curly braces `{}` to match `while` and `for` loops. Much cleaner to read when nested!
+- **Decision**: Added `boil()` for user input to complete the tea-brewing lifecycle (`boil` $\rightarrow$ `brew` $\rightarrow$ `steep` $\rightarrow$ `serve`).
+
+*(More stories and bugs coming soon as `lexer.py` gets built...)*
