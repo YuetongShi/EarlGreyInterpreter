@@ -4,7 +4,7 @@
 
 A statically-typed, British-tea-themed programming language (**`.erg`**) and tree-walking interpreter built from scratch in Python. Designed with clean syntax, strict type safety, Hindley-Milner style type inference, and just the right amount of afternoon-tea charm.
 
-Check out the [developer's note](./notes.md) for Earl Grey stories!
+Check out the [developer's note](./NOTES.md) for Earl Grey stories!
 
 ---
 
