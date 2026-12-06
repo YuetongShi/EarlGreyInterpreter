@@ -10,7 +10,7 @@ A statically-typed, British-tea-themed programming language (**`.erg`**) and tre
 
 - **Tea-Inspired Syntax**: Declare variables with `brew`, return values with `steep`, output with `serve()`, and represent null/void with `EMPTY`.
 - **Strict Lexical Rules**:
-  - Single quotes (`'a'`) are strictly reserved for `char` literals *(pronounced **ch-ar**, NOT "car" — tea leaves get charred, not driven)* 😡; multi-character or empty single quotes trigger an immediate lexical error.
+  - Single quotes (`'a'`) are strictly reserved for `char` literals (*pronounced **ch-ar**, NOT "car" — tea leaves get charred, not driven* 😡); multi-character or empty single quotes trigger an immediate lexical error.
   - Double quotes (`"hello"`) are used for `str` literals.
   - Supports single-line comments (`//`) only.
 - **Structured Control Flow**: Clean C-style curly braces `{}` for `if` / `elif` / `else`, `while`, and `for` loops.
