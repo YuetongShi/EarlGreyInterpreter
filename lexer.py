@@ -61,3 +61,44 @@ class Lexer:
         if current_char == "\n":    # A new line
             self.line += 1
         return current_char
+
+    def read_word(self):
+        # Read a full word including letters, digits, or underscores, dash not allowed
+        start_index = self.pointer
+        while self.peek().isalnum() or self.peek() == "_":
+            # Stops when space or other characters are detected
+            self.go_forward()
+
+        word = self.source[start_index:self.pointer]
+        # Check if it's a reserved keyword; otherwise, it's a variable/function name: customized name
+        token_type = KEYWORDS.get(word, "CUSTOMIZED_NAME")
+        return Token(token_type, word, self.line)
+
+    def tokenize(self):
+        # Main loop: scan the entire source string and return a list of Tokens
+        tokens = []
+
+        while self.pointer < len(self.source):
+            current_char = self.peek()
+
+            # 1. Skip spaces, tabs, and newlines
+            if current_char.isspace():
+                self.go_forward()   # Ignore and go to the next character
+                continue
+
+            # 2. Simple single-character symbols (we'll add more later)
+            if current_char == "=":
+                tokens.append(Token("ASSIGN", self.go_forward(), self.line))
+            elif current_char == ";":
+                tokens.append(Token("SEMICOLON", self.go_forward(), self.line))
+
+            # 3. Keywords or variable names
+            elif current_char.isalpha() or current_char == "_":
+                tokens.append(self.read_word())
+
+            # 4. Anything else triggers an error for now
+            else:
+                raise TeaSpilledError(f"Unexpected character '{current_char}'", self.line)
+
+        tokens.append(Token("EOF", None, self.line))
+        return tokens
