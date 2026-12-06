@@ -21,4 +21,10 @@ The syntax of Earl Grey comes directly from my daily frustrations with both Pyth
 - **Decision**: Switched `if` / `elif` / `else` blocks from `endif` to curly braces `{}` to match `while` and `for` loops. Much cleaner to read when nested!
 - **Decision**: Added `boil()` for user input to complete the tea-brewing lifecycle (`boil` $\rightarrow$ `brew` $\rightarrow$ `steep` $\rightarrow$ `serve`).
 
-*(More stories and bugs coming soon as `lexer.py` gets built...)*
+### Stage 2: Tackling `lexer.py` (Baby Steps!)
+- **The Panic Moment**: At first, looking at a big wall of lexer code all at once gave me a massive headache. So I hit the brakes, broke down what a lexer actually takes in (raw text) and spits out (a list of tokens), and decided to build it piece by piece instead of swallowing the whole thing at once.
+- **First Milestone**: Created `TeaSpilledError`, the `Token` class, and the `KEYWORDS` dictionary (making sure to include `boil` and clear type names like `INT_TYPE_NAME`). Taking it one step at a time feels way better!
+- **Why `brew` Exists**: While writing `Lexer` in Python, I found myself writing tons of comments just to keep track of variables! Without PyCharm's highlights, you can't even tell at a glance where a variable first showed up, or whether it's a parameter or a local variable! This exact frustration is the living proof of why Earl Grey requires `brew` (and optional static types) when declaring variables.
+
+---
+*(More stories and bugs coming soon as `parser.py` gets built...)*
