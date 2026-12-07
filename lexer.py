@@ -81,6 +81,61 @@ class Lexer:
         token_type = KEYWORDS.get(word, "CUSTOMIZED_NAME")
         return Token(token_type, word, self.line)
 
+    def read_number(self):
+        # Read an integer or floating-point number, start from digit
+        # Only triggers when a digit is detected
+        start_index = self.pointer
+        has_dot = False
+
+        # Only one dot is allowed
+        while self.peek().isdigit() or (self.peek() == "." and not has_dot and self.peek_next().isdigit()):
+            if self.peek() == ".":
+                has_dot = True
+            self.go_forward()
+
+        raw_num = self.source[start_index:self.pointer]
+
+        if has_dot:
+            return Token("FLOAT_LITERAL", float(raw_num), self.line)
+        return Token("INT_LITERAL", int(raw_num), self.line)
+
+    def read_string(self):
+        # Read a double-quoted string literal: "..."
+        start_line = self.line
+        self.go_forward()  # Consume the opening '"'
+        start_index = self.pointer
+
+        while self.peek() != '"' and self.peek() != "\0":
+            self.go_forward()
+
+        if self.peek() == "\0":
+            raise TeaSpilledError("Unterminated string literal", start_line)
+
+        text = self.source[start_index:self.pointer]
+        self.go_forward()  # Consume the closing '"'
+        return Token("STR_LITERAL", text, start_line)
+
+    def read_char(self):
+        # Read a single-quoted character literal: 'c' (strictly 1 character!)
+        # Only triggers when a single quote is detected
+        start_line = self.line
+        self.go_forward()  # Consume the opening single quote
+
+        # Already moved to the next quote
+        if self.peek() == "\0" or self.peek() == "\n":
+            raise TeaSpilledError("Unterminated character literal", start_line)
+
+        if self.peek() == "'":
+            raise TeaSpilledError("Character literal cannot be empty", start_line)
+
+        char_value = self.go_forward()  # Consume the single character
+
+        if self.peek() != "'":
+            raise TeaSpilledError("Single quotes only allow one character (use double quotes for strings)", start_line)
+
+        self.go_forward()  # Consume the closing "'"
+        return Token("CHAR_LITERAL", char_value, start_line)
+
     def tokenize(self):
         # Main loop: scan the entire source string and return a list of Tokens
         tokens = []
@@ -93,12 +148,18 @@ class Lexer:
                 self.go_forward()   # Ignore and go to the next character
                 continue
 
-            # 2. Simple single-character symbols (we'll add more later)
-            if current_char == ";":
-                tokens.append(Token("SEMICOLON", self.go_forward(), self.line))
+            # 2. Numbers, including int and float
+            if current_char.isdigit():      # A number is detected
+                tokens.append(self.read_number())
+
+            # Strings ("...") and single characters ('c')
+            elif current_char == '"':       # Double quote is detected
+                tokens.append(self.read_string())
+            elif current_char == "'":       # Single quote is detected
+                tokens.append(self.read_char())
 
             # 3. Keywords or variable names
-            elif current_char.isalpha() or current_char == "_":
+            elif current_char.isalpha() or current_char == "_":     # A letter is detected
                 tokens.append(self.read_word())
 
             # 4. Single-line comments: // (must be before '/')
@@ -171,7 +232,7 @@ class Lexer:
             elif current_char == ">":
                 self.go_forward()
                 tokens.append(Token("GREATER", ">", self.line))
-            elif current_char == "<" and self.peek_next() == "=":
+            elif current_char == "<":
                 self.go_forward()
                 tokens.append(Token("SMALLER", "<", self.line))
 
