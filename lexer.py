@@ -23,8 +23,8 @@ class Token:
 
 # Reserved keywords lookup dictionary
 KEYWORDS = {
-    "brew": "BREW",
-    "boil": "BOIL",
+    "brew": "BREW",     # Indicates print
+    "boil": "BOIL",     # Indicates input
     "int": "INT_TYPE_NAME",
     "float": "FLOAT_TYPE_NAME",
     "str": "STR_TYPE_NAME",
@@ -37,7 +37,8 @@ KEYWORDS = {
     "while": "WHILE",
     "for": "FOR",
     "function": "FUNCTION",
-    "steep": "STEEP",
+    "steep": "STEEP",   # Indicates return
+    "poured": "POURED", # Indicates not, no ! in Earl Grey, because ! looks unfriendly
     "raise": "RAISE",
 }
 
@@ -45,7 +46,7 @@ KEYWORDS = {
 class Lexer:
     def __init__(self, source):
         self.source = source  # Raw .erg source code string
-        self.pointer = 0          # Current character index
+        self.pointer = 0          # Current character index, start from 0, last index is len(self.source) - 1
         self.line = 1         # Current line number
 
     def peek(self):
@@ -53,6 +54,12 @@ class Lexer:
         if self.pointer >= len(self.source):
             return "\0"     # The end of the file, at the last char if pointer + 1 = length
         return self.source[self.pointer]
+
+    def peek_next(self):
+        # Look at the next character ahead of the current one without moving forward
+        if self.pointer + 1 >= len(self.source):    # Current letter is the last char when = occurs
+            return "\0"
+        return self.source[self.pointer + 1]
 
     def go_forward(self):
         # Consume the current character and move forward by one step, returns the old charater
@@ -96,7 +103,73 @@ class Lexer:
             elif current_char.isalpha() or current_char == "_":
                 tokens.append(self.read_word())
 
-            # 4. Anything else triggers an error for now
+            # 4. Single-line comments: // (must be before '/')
+            elif current_char == "/" and self.peek_next() == "/":
+                while self.peek() != "\n" and self.peek() != "\0":
+                    self.go_forward()
+                continue
+
+            # 5. Two-character operators (must be BEFORE single-character ones!)
+            if current_char == ":" and self.peek_next() == ":":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("DOUBLE_COLON", "::", self.line))
+            elif current_char == "=" and self.peek_next() == "=":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("EQUAL", "==", self.line))
+            elif current_char == "+" and self.peek_next() == "+":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("INCREASE_BY_ONE", "++", self.line))
+            elif current_char == "+" and self.peek_next() == "=":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("PLUS_WITH_ASSIGN", "+=", self.line))
+            elif current_char == "-" and self.peek_next() == "-":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("DECREASE_BY_ONE", "--", self.line))
+            elif current_char == "-" and self.peek_next() == "=":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("MINUS_WITH_ASSIGN", "-=", self.line))
+            elif current_char == ">" and self.peek_next() == "=":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("GREATER_EQUAL", "-=", self.line))
+            elif current_char == "<" and self.peek_next() == "=":
+                self.go_forward()
+                self.go_forward()
+                tokens.append(Token("SMALLER_EQUAL", "-=", self.line))
+
+            # 6. Single-character operators
+            elif current_char == "+":
+                tokens.append(Token("PLUS", self.go_forward(), self.line))
+            elif current_char == "-":
+                tokens.append(Token("MINUS", self.go_forward(), self.line))
+            elif current_char == "*":
+                tokens.append(Token("MULTIPLY", self.go_forward(), self.line))
+            elif current_char == "/" and self.peek_next() != "/":       # Usually no need, but for safety
+                tokens.append(Token("DIVIDE", self.go_forward(), self.line))
+            elif current_char == ";":
+                tokens.append(Token("SEMICOLON", self.go_forward(), self.line))
+            elif current_char == ",":
+                tokens.append(Token("COMMA", self.go_forward(), self.line))
+            elif current_char == "(":
+                tokens.append(Token("LEFT_PAREN", self.go_forward(), self.line))
+            elif current_char == ")":
+                tokens.append(Token("RIGHT_PAREN", self.go_forward(), self.line))
+            elif current_char == "{":
+                tokens.append(Token("LEFT_CUR_BRACE", self.go_forward(), self.line))
+            elif current_char == "}":
+                tokens.append(Token("RIGHT_CUR_BRACE", self.go_forward(), self.line))
+            elif current_char == "[":
+                tokens.append(Token("LEFT_SQUARE_BRACKET", self.go_forward(), self.line))
+            elif current_char == "]":
+                tokens.append(Token("RIGHT_SQUARE_BRACKET", self.go_forward(), self.line))
+
+            # 7. Anything else triggers an error
             else:
                 raise TeaSpilledError(f"Unexpected character '{current_char}'", self.line)
 

@@ -30,8 +30,9 @@ brew int num = 1;
 brew float temp = 98.5;
 brew char grade = 'A';
 
-// Lists: homogeneous (list::type) or heterogeneous (list)
+// Lists: homogeneous (supports OCaml-style recursive nesting!) or heterogeneous
 brew list::int ratings = [5, 4, 5];
+brew list::list::int teaMatrix = [[1, 2], [3, 4]];
 brew list teaBag = ["Earl Grey", 250, 'S'];
 
 // Control flow with curly braces
@@ -61,7 +62,7 @@ function greet(person) {
 | :--- | :--- | :--- |
 | **Variable Declaration** | `brew int x = 1;` <br> `brew x = 1;` | Declares a variable with an explicit type or relies on static type inference. |
 | **Primitive Types** | `int`, `float`, `str`, `char`, `void` | Built-in static types supported by the type checker. |
-| **Lists & Generics** | `brew list::int a = [1, 2];` <br> `brew list b = [1, "tea"];` | Typed lists (`list::T`) enforce homogeneous elements; untyped `list` allows mixed types. |
+| **Lists & Generics** | `brew list::int a = [1, 2];` <br> `brew list::list::int m = [[1], [2]];` <br> `brew list b = [1, "tea"];` | Typed lists (`list::T`) support recursive nesting and enforce homogeneous elements; untyped `list` allows mixed types. (Developer's favorite feature 🐻) |
 | **Literals** | `42`, `3.14`, `"tea"`, `'c'`, `EMPTY` | Double quotes `""` for strings; single quotes `''` strictly for single characters; `EMPTY` acts as `null` / `void`. |
 | **Control Flow** | `if (...) { ... } elif (...) { ... } else { ... }` | Uses C-style curly braces `{}` for conditional blocks. |
 | **Loops** | `while (...) { ... }` <br> `for (...) { ... }` | Standard loop constructs enclosed in `{}`. |
