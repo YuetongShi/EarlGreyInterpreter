@@ -62,7 +62,7 @@ class Lexer:
         return self.source[self.pointer + 1]
 
     def go_forward(self):
-        # Consume the current character and move forward by one step, returns the old charater
+        # Consume the current character and move forward by one step, returns the old character
         current_char = self.peek()
         self.pointer += 1
         if current_char == "\n":    # A new line
@@ -94,9 +94,7 @@ class Lexer:
                 continue
 
             # 2. Simple single-character symbols (we'll add more later)
-            if current_char == "=":
-                tokens.append(Token("ASSIGN", self.go_forward(), self.line))
-            elif current_char == ";":
+            if current_char == ";":
                 tokens.append(Token("SEMICOLON", self.go_forward(), self.line))
 
             # 3. Keywords or variable names
@@ -137,11 +135,11 @@ class Lexer:
             elif current_char == ">" and self.peek_next() == "=":
                 self.go_forward()
                 self.go_forward()
-                tokens.append(Token("GREATER_EQUAL", "-=", self.line))
+                tokens.append(Token("GREATER_EQUAL", ">=", self.line))
             elif current_char == "<" and self.peek_next() == "=":
                 self.go_forward()
                 self.go_forward()
-                tokens.append(Token("SMALLER_EQUAL", "-=", self.line))
+                tokens.append(Token("SMALLER_EQUAL", "<=", self.line))
 
             # 6. Single-character operators
             elif current_char == "+":
@@ -150,8 +148,10 @@ class Lexer:
                 tokens.append(Token("MINUS", self.go_forward(), self.line))
             elif current_char == "*":
                 tokens.append(Token("MULTIPLY", self.go_forward(), self.line))
-            elif current_char == "/" and self.peek_next() != "/":       # Usually no need, but for safety
+            elif current_char == "/":
                 tokens.append(Token("DIVIDE", self.go_forward(), self.line))
+            elif current_char == "=":
+                tokens.append(Token("ASSIGN", self.go_forward(), self.line))
             elif current_char == ";":
                 tokens.append(Token("SEMICOLON", self.go_forward(), self.line))
             elif current_char == ",":
@@ -168,6 +168,12 @@ class Lexer:
                 tokens.append(Token("LEFT_SQUARE_BRACKET", self.go_forward(), self.line))
             elif current_char == "]":
                 tokens.append(Token("RIGHT_SQUARE_BRACKET", self.go_forward(), self.line))
+            elif current_char == ">":
+                self.go_forward()
+                tokens.append(Token("GREATER", ">", self.line))
+            elif current_char == "<" and self.peek_next() == "=":
+                self.go_forward()
+                tokens.append(Token("SMALLER", "<", self.line))
 
             # 7. Anything else triggers an error
             else:
