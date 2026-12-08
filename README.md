@@ -131,16 +131,6 @@ Token(EOF, None, line=4)
 - [ ] Tree-walking Evaluator (`eval.py`)
 - [ ] Built-in error reporting (`TeaSpilledError`)
 
-
-## 🗺️ Roadmap
-
-- [x] Language specification & syntax design
-- [ ] Lexer (`lexer.py`)
-- [ ] Parser & AST definitions (`parser.py`, `ast_nodes.py`)
-- [ ] Type Substitution & Type Inference engine (`substitution.py`, `type_infer.py`)
-- [ ] Tree-walking Evaluator (`eval.py`)
-- [ ] Built-in error reporting (`TeaSpilledError`)
-
 ---
 
 ## 📄 License

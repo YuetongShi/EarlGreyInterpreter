@@ -169,7 +169,7 @@ class Lexer:
                 continue
 
             # 5. Two-character operators (must be BEFORE single-character ones!)
-            if current_char == ":" and self.peek_next() == ":":
+            elif current_char == ":" and self.peek_next() == ":":
                 self.go_forward()
                 self.go_forward()
                 tokens.append(Token("DOUBLE_COLON", "::", self.line))
