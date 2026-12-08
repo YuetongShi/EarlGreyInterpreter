@@ -85,6 +85,53 @@ This interpreter executes `.erg` source code through a 5-stage pipeline without 
 
 ---
 
+## 🔍 Stage 1: Lexical Analysis (`lexer.py`)
+
+The lexical analyzer (`Lexer`) scans raw `.erg` source code character by character and converts it into a clean stream of `Token` objects (each recording its token type, literal value, and line number) while filtering out whitespace and `//` comments.
+
+### Quick Example
+```python
+from lexer import Lexer
+
+code = '''
+brew list::list::int teaMatrix = [[1, 2], [3, 4]];
+brew char grade = 'A';
+'''
+
+tokens = Lexer(code).tokenize()
+for token in tokens:
+    print(token)
+```
+
+### Sample Output
+```text
+Token(BREW, 'brew', line=2)
+Token(LIST_TYPE_NAME, 'list', line=2)
+Token(DOUBLE_COLON, '::', line=2)
+Token(LIST_TYPE_NAME, 'list', line=2)
+Token(DOUBLE_COLON, '::', line=2)
+Token(INT_TYPE_NAME, 'int', line=2)
+Token(CUSTOMIZED_NAME, 'teaMatrix', line=2)
+...
+Token(CHAR_LITERAL, 'A', line=3)
+Token(SEMICOLON, ';', line=3)
+Token(EOF, None, line=4)
+```
+
+👉 Check out [`ALPHABET.md`](ALPHABET.md) for the full mapping of keywords, operators, and token types.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Language specification & syntax design
+- [x] Lexer (`lexer.py`)
+- [ ] Parser & AST definitions (`parser.py`, `ast_nodes.py`)
+- [ ] Type Substitution & Type Inference engine (`substitution.py`, `type_infer.py`)
+- [ ] Tree-walking Evaluator (`eval.py`)
+- [ ] Built-in error reporting (`TeaSpilledError`)
+
+
 ## 🗺️ Roadmap
 
 - [x] Language specification & syntax design
