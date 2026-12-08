@@ -27,4 +27,7 @@ The syntax of Earl Grey comes directly from my daily frustrations with both Pyth
 - **Why `brew` Exists**: While writing `Lexer` in Python, I found myself writing tons of comments just to keep track of variables! Without PyCharm's highlights, you can't even tell at a glance where a variable first showed up, or whether it's a parameter or a local variable! This exact frustration is the living proof of why Earl Grey requires `brew` (and optional static types) when declaring variables.
 - **Two-Character Operators First**: The lexer always checks two-character operators (like `::`, `==`, `++`, `<=`) before single-character ones (`:`, `=`, `+`, `<`). Once execution reaches the single-character checks, all two-character possibilities have already been ruled out—meaning we don't even need to look ahead again!
 ---
+### Stage 2.5: Writing Unit Tests with `pytest`
+- **Catching a Bug in the Test Itself**: While writing parameterized tests in `lexer_test.py`, my test case `"brew char c = 'a;"` failed—not because `lexer.py` was broken, but because the test expected `"Unterminated character literal"`, but the raising is not in a loop, it only checks whether it is immediately followd by a `\n` or `\0`, when `a` appears right after it `;` actually triggered `"Single quotes only allow one character"` first! Fixed the test input to `"brew char c = '"` to hit the true EOF boundary, and all tests passed cleanly.
+---
 *(More stories and bugs coming soon as `parser.py` gets built...)*

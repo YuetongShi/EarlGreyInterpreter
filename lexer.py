@@ -123,6 +123,7 @@ class Lexer:
 
         # Already moved to the next quote
         if self.peek() == "\0" or self.peek() == "\n":
+            # Determines the case that the line or code ends immediately after a single quote
             raise TeaSpilledError("Unterminated character literal", start_line)
 
         if self.peek() == "'":
@@ -131,6 +132,7 @@ class Lexer:
         char_value = self.go_forward()  # Consume the single character
 
         if self.peek() != "'":
+            # As long as it does not terminate immediately after one character
             raise TeaSpilledError("Single quotes only allow one character (use double quotes for strings)", start_line)
 
         self.go_forward()  # Consume the closing "'"
